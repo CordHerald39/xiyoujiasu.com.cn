@@ -1,0 +1,13 @@
+{
+  "name": "西柚加速器",
+  "short_name": "西柚加速器",
+  "description": "全球网络加速服务，支持 Windows / macOS / Android / iOS / 路由器全平台",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff6a00",
+  "lang": "zh-CN",
+  "icons": [
+    {"src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

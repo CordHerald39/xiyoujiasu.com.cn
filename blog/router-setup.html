@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>路由器整网加速配置指南（OpenWrt）- 西柚加速器</title>
+  <meta name="description" content="在 OpenWrt 路由器上配置西柚加速器整网加速：插件安装、账号填入、智能分流规则与稳定性优化。">
+  <meta name="keywords" content="路由器加速,OpenWrt加速器,整网加速,西柚加速器路由器">
+  <meta name="author" content="西柚加速器 Xiyou Accelerator">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#ff6a00">
+  <link rel="canonical" href="https://www.xiyoujiasu.com.cn/blog/router-setup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="西柚加速器">
+  <meta property="og:title" content="路由器整网加速配置指南（OpenWrt）- 西柚加速器">
+  <meta property="og:description" content="在 OpenWrt 路由器上配置西柚加速器整网加速：插件安装、账号填入、智能分流规则与稳定性优化。">
+  <meta property="og:url" content="https://www.xiyoujiasu.com.cn/blog/router-setup.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="路由器整网加速配置指南（OpenWrt）- 西柚加速器">
+  <meta name="twitter:description" content="在 OpenWrt 路由器上配置西柚加速器整网加速：插件安装、账号填入、智能分流规则与稳定性优化。">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "路由器整网加速配置指南",
+    "author": {"@type": "Organization", "name": "西柚加速器"},
+    "publisher": {"@type": "Organization", "name": "西柚加速器"},
+    "datePublished": "2026-10-28",
+    "mainEntityOfPage": "https://www.xiyoujiasu.com.cn/blog/router-setup.html"
+  }
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<div id="ad-popup" hidden aria-label="广告弹窗">
+    <div class="popup-content" role="document">
+      <button class="popup-close" type="button" aria-label="关闭广告">&times;</button>
+      <span class="popup-ad-label">广告</span>
+      <div class="popup-stack">
+        <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+          <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+          <img class="popup-image" src="https://free.picui.cn/free/2026/06/05/6a229370bf0c1.png" alt="Clash 机场推荐广告" loading="lazy" referrerpolicy="no-referrer">
+        </a>
+        <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+      </div>
+    </div>
+  </div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">🍊</span><span>西柚加速器</span></a>
+    <button class="nav-toggle" type="button" aria-label="展开导航">☰ 菜单</button>
+    <nav class="nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/features.html">功能特色</a>
+        <a href="/download.html">客户端下载</a>
+        <a href="/pricing.html">套餐价格</a>
+        <a href="/faq.html">常见问题</a>
+        <a href="/blog/index.html" class="active">使用教程</a>
+        <a href="/about.html">关于我们</a>
+        <a href="/contact.html">联系我们</a>
+    </nav>
+    <div class="header-cta">
+      <a class="btn btn-ghost btn-sm" href="/pricing.html">查看套餐</a>
+      <a class="btn btn-primary btn-sm" href="/download.html">免费下载</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="section" style="padding-top:28px">
+  <div class="wrap"><div class="article">
+    <span class="kicker">进阶配置</span>
+    <h1>路由器整网加速配置指南（OpenWrt）</h1>
+    <div class="meta"><span>2026-10-28</span><span>阅读约 12 分钟</span><span>作者：西柚技术支持</span></div>
+    <p>在单个设备上装客户端只能加速这一台设备。如果想让电视、游戏机、平板、智能音箱都共享同一套加速线路，把加速放在路由器上是最省事的做法。</p>
+    <h2>一、准备工作</h2>
+    <ul>
+      <li>一台支持 OpenWrt 22.03+ 的路由器，建议 512MB 内存以上；</li>
+      <li>已购买年付套餐（路由器整网加速为年付权益）；</li>
+      <li>路由器管理后台的登录权限。</li>
+    </ul>
+    <h2>二、固件与插件</h2>
+    <p>登录路由器后台，在「系统 &gt; 软件包」中安装加速所需插件，或直接刷入官方提供的加速固件。安装完成后在「服务」菜单会出现「西柚加速」入口。</p>
+    <blockquote><p>注意：刷机前务必备份原始固件配置，避免刷写失败后无法回滚。</p></blockquote>
+    <h2>三、填入账号</h2>
+    <p>进入「西柚加速 &gt; 账号」，填入注册邮箱与密码，点击「拉取节点」。成功后节点列表会显示延迟，选择你要使用的节点并保存。</p>
+    <h2>四、分流规则</h2>
+    <p>推荐开启「智能分流」：国内站点直连，境外站点走加速线路，这样既不影响本地应用的速度，又能保证境外访问正常。需要全屋走加速时，把模式改为「全局」即可。</p>
+    <h2>五、验证</h2>
+    <p>在电视或游戏机上打开测速页面，对比开启前后的延迟与下载速度。若延迟没有下降，检查：</p>
+    <ol>
+      <li>设备确实连接到了这台路由器的局域网；</li>
+      <li>分流规则没有把目标地址排除；</li>
+      <li>路由器的 DNS 是否被缓存污染，改为使用内置 DNS。</li>
+    </ol>
+    <h2>六、稳定性建议</h2>
+    <p>建议开启「故障自动切换」，当节点连续 3 次探测失败时自动切换备用节点。同时在路由器「系统 &gt; 计划任务」中设置每天凌晨重启一次加速服务，可显著减少长时间运行后的内存占用问题。</p>
+    <p style="margin-top:28px"><a class="btn btn-primary" href="/pricing.html">查看年付套餐</a></p>
+  </div></div>
+</section></main><footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">🍊</span><span>西柚加速器</span></a>
+        <p>西柚加速器（Xiyou Accelerator）专注提供稳定、低延迟的全球网络加速服务，支持 Windows、macOS、Android、iOS 与路由器全平台。</p>
+      </div>
+      <div>
+        <h4>产品</h4>
+        <ul>
+          <li><a href="/features.html">功能特色</a></li>
+          <li><a href="/download.html">客户端下载</a></li>
+          <li><a href="/pricing.html">套餐价格</a></li>
+          <li><a href="/features.html#nodes">全球节点</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="/faq.html">常见问题</a></li>
+          <li><a href="/blog/index.html">使用教程</a></li>
+          <li><a href="/blog/router-setup.html">路由器配置</a></li>
+          <li><a href="/contact.html">联系客服</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="/about.html">关于我们</a></li>
+          <li><a href="/about.html#network">网络说明</a></li>
+          <li><a href="/privacy.html">隐私政策</a></li>
+          <li><a href="/terms.html">服务条款</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 西柚加速器 Xiyou Accelerator · 版权所有</span>
+      <span>本产品仅供合法合规的网络访问与加速使用</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/app.js" defer></script>
+</body>
+</html>
